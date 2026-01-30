@@ -61,20 +61,25 @@ public class QuizServlet extends HttpServlet {
             session.setAttribute("currentQuestionIndex", currentIndex);
             resp.sendRedirect("quiz.jsp");
         } else {
-            // FIN DU QUIZ
-            // FIN DU QUIZ
+            // --- FIN DU QUIZ ---
             User user = (User) session.getAttribute("user");
             QuizDAO dao = new QuizDAO();
 
-            // 1. Mise à jour du score en BDD (Cumul)
+            // 1. Calcul du nouveau score total
+            // On ajoute le score de la session actuelle au score total déjà possédé par l'user
+            int newTotalScore = user.getTotalScore() + currentScore;
+            user.setTotalScore(newTotalScore);
+
+            // 2. Mise à jour du score en BDD
+            // On passe l'objet user qui contient maintenant le score cumulé à jour
             dao.saveUserScore(user);
 
-            // 2. Mise à jour de l'utilisateur en SESSION pour la Navbar
-            // On récupère l'utilisateur avec son nouveau score total depuis la BDD
+            // 3. Mise à jour de l'utilisateur en SESSION pour la Navbar
+            // On recharge l'utilisateur depuis la BDD pour être sûr d'avoir les données synchronisées
             User updatedUser = dao.getUserByUsername(user.getUsername());
             session.setAttribute("user", updatedUser);
 
-            // 3. Envoyer le leaderboard et afficher les résultats
+            // 4. Envoyer le leaderboard et afficher les résultats
             req.setAttribute("leaderboard", dao.getLeaderboard());
             req.getRequestDispatcher("result.jsp").forward(req, resp);
         }

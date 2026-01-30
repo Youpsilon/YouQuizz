@@ -82,7 +82,7 @@
 
             <select id="filterSelect" class="select select-bordered bg-white/5 border-white/10 focus:border-primary text-sm">
                 <option value="all">Tous les thèmes</option>
-                <option value="Drapeaux">Drapeaux</option>
+                <option value="Géographie">Géographie</option>
                 <option value="Cinéma">Cinéma</option>
                 <option value="Jeux Vidéo">Jeux Vidéo</option>
                 <option value="Sport">Sport</option>

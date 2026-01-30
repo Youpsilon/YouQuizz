@@ -76,7 +76,7 @@
                     <div class="form-control">
                         <label class="label"><span class="label-text font-bold uppercase text-[10px] opacity-50">Catégorie</span></label>
                         <select id="filterSelect" name="categoryId" class="select select-bordered bg-slate-800 font-bold">
-                            <option value="1">🌍 Drapeaux</option>
+                            <option value="1">🌍 Géographie</option>
                             <option value="2">🎬 Cinéma</option>
                             <option value="3">⚽ Sport</option>
                             <option value="4">🎮 Jeux Vidéo</option>

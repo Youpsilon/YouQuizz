@@ -236,22 +236,18 @@ public class QuizDAO {
     // Dans src/main/java/com/esgi/quiz/dao/QuizDAO.java
 
     public void saveUserScore(User userObj) {
-        // On met à jour uniquement le score de l'utilisateur existant
-        String sql = "UPDATE users SET total_score = total_score + ? WHERE username = ?";
+        // On remplace le score total par la nouvelle valeur calculée
+        String sql = "UPDATE users SET total_score = ? WHERE username = ?";
 
         try (Connection conn = DriverManager.getConnection(url, user, password);
              PreparedStatement st = conn.prepareStatement(sql)) {
 
-            st.setInt(1, userObj.getTotalScore()); // On ajoute le score du quiz actuel
+            st.setInt(1, userObj.getTotalScore()); // Le nouveau total (ancien + points du quiz)
             st.setString(2, userObj.getUsername());
 
-            int rowsUpdated = st.executeUpdate();
-            if (rowsUpdated > 0) {
-                System.out.println("[DAO] Score mis à jour pour " + userObj.getUsername());
-            }
+            st.executeUpdate();
         } catch (SQLException e) {
             System.err.println("[DAO] Erreur mise à jour score : " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
